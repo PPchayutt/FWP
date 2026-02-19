@@ -4,56 +4,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Users List</title>
+    <title>ระบบติดตามคำสั่งซื้อ</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 
 <body>
-    <div class="container mt-4">
-        <h1 class="text-center mb-4 text-primary">Users List</h1>
-        <div class="card shadow-sm">
+
+    <div class="container">
+        <h1 class="text-center mb-4 text-primary">ระบบติดตามคำสั่งซื้อ</h1>
+        <div class="card">
             <div class="card-body">
-                <table class="table table-hover table-bordered text-center align-middle">
+                <form action="/add" method="POST" class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">ชื่อลูกค้า</label>
+                        <input type="text" class="form-control" name="customer_name" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">รายการสินค้า</label>
+                        <input type="text" class="form-control" name="product" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">ที่อยู่</label>
+                        <input type="text" class="form-control" name="address" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">เบอร์โทร</label>
+                        <input type="text" class="form-control" name="phone" required>
+                    </div>
+                    <div class="col-12 text-center mt-4">
+                        <button type="submit" class="btn btn-success px-5">เพิ่มคำสั่งซื้อ</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body p-0">
+                <table class="table table-hover text-center align-middle m-0">
                     <thead class="table-dark">
                         <tr>
                             <th>ID</th>
-                            <th>First Name</th>
-                            <th>Last Name</th>
-                            <th>Username</th>
-                            <th>Email</th>
-                            <th>Actions</th>
+                            <th>ลูกค้า</th>
+                            <th>สินค้า</th>
+                            <th>สถานะ</th>
+                            <th>เปลี่ยนสถานะ</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <% users.forEach(function(user) { %>
+                        <% orders.forEach(order=> { %>
                             <tr>
                                 <td>
-                                    <%= user.id %>
+                                    <%= order.id %>
                                 </td>
                                 <td>
-                                    <%= user.first_name %>
+                                    <%= order.customer_name %>
                                 </td>
                                 <td>
-                                    <%= user.last_name %>
+                                    <%= order.product %>
                                 </td>
                                 <td>
-                                    <%= user.username %>
+                                    <% if(order.status==='รอดำเนินการ' ) { %>
+                                        <span class="badge bg-danger">
+                                            <%= order.status %>
+                                        </span>
+                                        <% } else if(order.status==='กำลังจัดส่ง' ) { %>
+                                            <span class="badge bg-warning text-dark">
+                                                <%= order.status %>
+                                            </span>
+                                            <% } else { %>
+                                                <span class="badge bg-success">
+                                                    <%= order.status %>
+                                                </span>
+                                                <% } %>
                                 </td>
                                 <td>
-                                    <%= user.email %>
-                                </td>
-                                <td>
-                                    <a href="/view/<%= user.id %>" class="btn btn-info btn-sm text-white">Detail</a>
+                                    <form action="/update" method="POST" class="d-flex justify-content-center">
+                                        <input type="hidden" name="id" value="<%= order.id %>">
+                                        <select name="status" class="form-select form-select-sm w-auto me-2">
+                                            <option value="รอดำเนินการ" <%=order.status==='รอดำเนินการ' ? 'selected'
+                                                : '' %>>รอดำเนินการ</option>
+                                            <option value="กำลังจัดส่ง" <%=order.status==='กำลังจัดส่ง' ? 'selected'
+                                                : '' %>>กำลังจัดส่ง</option>
+                                            <option value="จัดส่งแล้ว" <%=order.status==='จัดส่งแล้ว' ? 'selected' : ''
+                                                %>>จัดส่งแล้ว</option>
+                                        </select>
+                                        <button type="submit" class="btn btn-primary btn-sm">อัปเดต</button>
+                                    </form>
                                 </td>
                             </tr>
-                            <% }); %>
+                            <% }) %>
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
+
 </body>
 
 </html>

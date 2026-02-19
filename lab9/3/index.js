@@ -5,37 +5,47 @@ const app = express();
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
+app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-
-const db = new sqlite3.Database('./userdata.db', (err) => {
+const db = new sqlite3.Database('./orders.db', (err) => {
     if (err) {
-        console.error("Error opening database:", err.message);
+        console.error("DB Error:", err.message);
     } else {
-        console.log("Connected to the SQLite database.");
+        console.log("Connected to SQLite database!");
+        db.run(`CREATE TABLE IF NOT EXISTS orders (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            customer_name TEXT,
+            phone TEXT,
+            product TEXT,
+            address TEXT,
+            status TEXT DEFAULT 'รอดำเนินการ'
+        )`);
     }
 });
 
 app.get('/', (req, res) => {
-    const sql = "SELECT * FROM users";
-    db.all(sql, [], (err, rows) => {
-        if (err) {
-            console.error(err.message);
-            return res.status(500).send("Database Error");
-        }
-        res.render('index', { users: rows });
+    db.all("SELECT * FROM orders", [], (err, rows) => {
+        if (err) return res.status(500).send("Database Error");
+        res.render('index', { orders: rows });
     });
 });
 
-app.get('/view/:id', (req, res) => {
-    const id = req.params.id;
-    const sql = "SELECT * FROM users WHERE id = ?";
-    db.get(sql, [id], (err, row) => {
-        if (err) {
-            console.error(err.message);
-            return res.status(500).send("Database Error");
-        }
-        res.render('detail', { user: row });
+app.post('/add', (req, res) => {
+    const { customer_name, phone, product, address } = req.body;
+    const sql = "INSERT INTO orders (customer_name, phone, product, address, status) VALUES (?, ?, ?, ?, 'รอดำเนินการ')";
+    db.run(sql, [customer_name, phone, product, address], (err) => {
+        if (err) console.error(err.message);
+        res.redirect('/');
+    });
+});
+
+app.post('/update', (req, res) => {
+    const { id, status } = req.body;
+    const sql = "UPDATE orders SET status = ? WHERE id = ?";
+    db.run(sql, [status, id], (err) => {
+        if (err) console.error(err.message);
+        res.redirect('/');
     });
 });
 
