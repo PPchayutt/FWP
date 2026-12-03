@@ -1,0 +1,74 @@
+# Dependencies (Node.js / Express labs)
+node_modules/
+.npm
+.pnp
+.pnp.*
+.yarn/
+.pnpm-store/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Build outputs & caches
+dist/
+build/
+out/
+.next/
+.cache/
+.parcel-cache/
+.eslintcache
+coverage/
+*.tsbuildinfo
+
+# Runtime files
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# SQLite temporary/lock files
+# (Keep *.db tracked since lab9 relies on pre-populated .db files)
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Editor & IDE settings
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files (Windows & macOS)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
