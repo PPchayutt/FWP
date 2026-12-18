@@ -1,0 +1,51 @@
+ @font-face {
+     font-family: 'Mali';
+     src: url('fonts/Mali-Regular.ttf') format('truetype');
+ }
+
+ body {
+     font-family: 'Mali', sans-serif;
+     max-width: 960px;
+     margin: 0 auto;
+     padding: 20px 30px;
+     line-height: 1.5;
+ }
+
+ .moodeng-image {
+     width: 100%;
+     aspect-ratio: 3 / 2;
+     object-fit: cover;
+     border-radius: 15px;
+     display: block;
+ }
+
+ .background-box {
+     background-color: #dcdcdc;
+     padding: 16px 20px;
+     border-radius: 10px;
+ }
+
+ table {
+     width: 100%;
+     border-collapse: collapse;
+     border: 1px solid #ccc;
+ }
+
+ th,
+ td {
+     padding: 8px 10px;
+     border-bottom: 1px solid #ccc;
+ }
+
+ th {
+     text-align: center;
+ }
+
+ td {
+     text-align: left;
+ }
+
+ td:first-child {
+     width: 20%;
+     white-space: nowrap;
+ }
