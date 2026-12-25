@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 3 JavaScript</title>
+    <style>
+        img {
+            width: 300px;
+            border-radius: 25px;
+            border: 10px solid lightsalmon;
+        }
+    </style>
+</head>
+
+<body>
+    <img id="image1" src="https://webdev.it.kmitl.ac.th/labdocs/lab-images/lab3/md1.png">
+    <img id="image2" src="https://webdev.it.kmitl.ac.th/labdocs/lab-images/lab3/md2.png"> <br>
+    <button id="myButton" onclick="changeimg();">Change</button>
+
+    <script>
+        // ตัวอย่าง function 
+        function changeimg() {
+            let im1 = document.getElementById('image1');
+            let im2 = document.getElementById('image2');
+            im1.src = "https://webdev.it.kmitl.ac.th/labdocs/lab-images/lab3/md1.png";
+            im2.src = "https://webdev.it.kmitl.ac.th/labdocs/lab-images/lab3/md2.png";
+        }
+    </script>
+
+    <!-- <h1>Moo Deng's Daily Activities</h1> -->
+    <!-- <p id="disp"></p> -->
+
+    <!-- <script>
+        let acts = ["Wakes up for a bath and waits for Mom to eat breakfast.",
+            "Walks around, showing off before heading to the water for a nap.",
+            "Takes a nap in the water.",
+            "Might get up for a stroll or a nap on land.",
+            "Naps on land.",
+            "Naps in the water again.",
+            "Mom gets out of the water for dinner while Moo Deng naps.",
+            "Mom eats grass while Moo Deng waits, occasionally running a bit, followed by a long nap until evening.",
+            "Plays with Mom in the water.",
+            "Drinks milk and playfully disturbs Mom.",
+            "Sleeps soundly for hours."];
+
+        // Object key-value pair
+        let person = {
+            "name": "Alan",
+            "age": 35,
+            "hobby": "painting",
+            "salary": 15000
+        };
+
+        let disp = document.getElementById("disp");
+        disp.innerHTML = "Name: " + person.name + "<br>" +
+            "Age: " + person.age + "<br>" +
+            "Hobby: " + person.hobby + "<br>" +
+            "Salary: " + person.salary
+
+        แสดงผลเป็น list
+        <ul>
+        <li>xxxxxx</li>
+        </ul>
+        let list = document.getElementById("listact");
+        let text = "<ol>";
+
+        acts.forEach(function (item) {
+            text += '<li>' + item + '</li>';
+        });
+        text += "</ol>"
+
+        list.innerHTML = text;
+    </script> -->
+</body>
+
+</html>

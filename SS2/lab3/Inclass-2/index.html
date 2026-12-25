@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 3 JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="validator.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <form id="myForm">
+            <div class="form-group">
+                <label for='FirstName'>ชื่อ:</label>
+                <input type="text" id="FirstName" name="FirstName" onblur="checkFirstName();" placeholder="ex. John" />
+                <span id="fname-err" class="error-msg"></span>
+            </div>
+            <div class="form-group">
+                <label for='LastName'>นามสกุล:</label>
+                <input type="text" id="LastName" name="LastName" onblur="checkLastName();" placeholder="ex. Pork" />
+                <span id="lname-err" class="error-msg"></span>
+            </div>
+            <div class="form-group">
+                <label for='Address'>ที่อยู่:</label>
+                <textarea cols="20" rows="3" id="Address" name="Address" onblur="checkAddress();"></textarea>
+                <span id="addr-err" class="error-msg"></span>
+            </div>
+            <div class="form-group">
+                <label for='Province'>จังหวัด:</label>
+                <select id="Province" name="Province" onchange="checkProvince();" onblur="checkProvince();">
+                    <option value="00" selected="selected">[เลือกจังหวัด]</option>
+                    <option value="01">กรุงเทพมหานคร</option>
+                    <option value="02">กระบี่</option>
+                    <option value="03">กาญจนบุรี</option>
+                    <option value="04">กำแพงเพชร</option>
+                    <option value="05">ขอนแก่น</option>
+                    <option value="06">จันทบุรี</option>
+                    <option value="07">ฉะเชิงเทรา</option>
+                    <option value="08">ชลบุรี</option>
+                </select>
+                <span id="province-err" class="error-msg"></span>
+            </div>
+        </form>
+
+        <button type="button" onclick="validateForm();">ส่งข้อมูล</button>
+    </div>
+</body>
+
+</html>
