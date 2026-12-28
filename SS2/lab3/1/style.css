@@ -1,0 +1,123 @@
+@font-face {
+  font-family: "IBMPlexSansThai";
+  src: url("fonts/IBMPlexSansThai-Regular.ttf") format("truetype");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "IBMPlexSansThai", sans-serif;
+  background-color: #f5f6f8;
+  margin: 0;
+  padding: 40px 20px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#productForm {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 780px;
+  background-color: #ffffff;
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  margin: 0 0 8px 0;
+}
+
+.subtitle {
+  color: #6b7280;
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+.full-width {
+  grid-column: 1/-1;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #1f2937;
+}
+
+input,
+select,
+textarea {
+  font-family: "IBMPlexSansThai", sans-serif;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.error-msg {
+  color: #dc2626;
+  font-size: 13px;
+}
+
+.button-group {
+  margin-top: 24px;
+  display: flex;
+  gap: 12px;
+}
+
+button {
+  font-family: "IBMPlexSansThai", sans-serif;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-submit {
+  flex: 1;
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.btn-submit:hover {
+  background-color: #1d4ed8;
+}
+
+.btn-reset {
+  background-color: #e5e7eb;
+  color: #1f2937;
+}
+
+.btn-reset:hover {
+  background-color: #d1d5db;
+}

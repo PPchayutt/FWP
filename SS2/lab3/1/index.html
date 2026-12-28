@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 3-1</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js"></script>
+</head>
+
+<body>
+  <div class="container">
+    <h1>รายละเอียดสินค้าคอมพิวเตอร์</h1>
+    <p class="subtitle">
+      กรอกข้อมูลจำเพาะของสินค้า ระบบจะตรวจสอบข้อมูลทุกช่องก่อนบันทึก
+    </p>
+    <form id="productForm">
+      <div class="form-group full-width">
+        <label for="productName">ชื่อสินค้า</label>
+        <input type="text" id="productName" name="productName" onblur="checkProductName()"
+          placeholder="เช่น ThinkPad X1 Carbon Gen 12" />
+        <span id="pname-err" class="error-msg"></span>
+      </div>
+      <div class="form-group">
+        <label for="productID">รหัสสินค้า (SKU / รุ่น)</label>
+        <input type="text" id="productID" name="productID" onblur="checkProductID()" placeholder="เช่น PC-2026-001" />
+        <span id="pid-err" class="error-msg"></span>
+      </div>
+      <div class="form-group">
+        <label for="productBrand">ยี่ห้อ (Brand)</label>
+        <input type="text" id="productBrand" name="productBrand" onblur="checkProductBrand()"
+          placeholder="เช่น Lenovo, Dell, Apple" />
+        <span id="pbrand-err" class="error-msg"></span>
+      </div>
+      <div class="form-group">
+        <label for="productType">หมวดหมู่สินค้า</label>
+        <select id="productType" name="productType" onchange="checkProductType()" onblur="checkProductType()">
+          <option value="00" selected="selected">-- เลือกหมวดหมู่ --</option>
+          <option value="01">โน้ตบุ๊ก (Laptop)</option>
+          <option value="02">คอมพิวเตอร์ตั้งโต๊ะ (Desktop PC)</option>
+          <option value="03">เวิร์กสเตชัน (Workstation)</option>
+          <option value="04">ออลอินวัน (All-in-One)</option>
+          <option value="05">มินิพีซี (Mini PC)</option>
+        </select>
+        <span id="ptype-err" class="error-msg"></span>
+      </div>
+      <div class="form-group">
+        <label for="CPU">หน่วยประมวลผล (CPU)</label>
+        <input type="text" id="CPU" name="CPU" onblur="checkCPU()" placeholder="เช่น Intel Core Ultra 7 155H" />
+        <span id="cpu-err" class="error-msg"></span>
+      </div>
+      <div class="form-group">
+        <label for="RAM">หน่วยความจำ (RAM - GB)</label>
+        <input type="text" id="RAM" name="RAM" onblur="checkRAM()" placeholder="เช่น 16" />
+        <span id="ram-err" class="error-msg"></span>
+      </div>
+      <div class="form-group">
+        <label for="Storage">พื้นที่จัดเก็บข้อมูล (Storage - GB)</label>
+        <input type="text" id="Storage" name="Storage" onblur="checkStorage()" placeholder="เช่น 512" />
+        <span id="storage-err" class="error-msg"></span>
+      </div>
+      <div class="form-group">
+        <label for="GPU">การ์ดจอ (GPU)</label>
+        <input type="text" id="GPU" name="GPU" onblur="checkGPU()" placeholder="เช่น RTX 4060 หรือ Integrated" />
+        <span id="gpu-err" class="error-msg"></span>
+      </div>
+      <div class="form-group">
+        <label for="Price">ราคา (บาท)</label>
+        <input type="text" id="Price" name="Price" onblur="checkPrice()" placeholder="เช่น 45900.00" />
+        <span id="price-err" class="error-msg"></span>
+      </div>
+      <div class="form-group">
+        <label for="productTotal">จำนวนสินค้าในคลัง</label>
+        <input type="text" id="productTotal" name="productTotal" onblur="checkProductTotal()" placeholder="เช่น 25" />
+        <span id="ptotal-err" class="error-msg"></span>
+      </div>
+      <div class="form-group full-width">
+        <label for="Description">รายละเอียดสินค้า</label>
+        <textarea cols="20" rows="4" id="Description" name="Description" onblur="checkDescription()"
+          placeholder="สรุปคุณสมบัติเด่น พอร์ตเชื่อมต่อ หน้าจอ และวัสดุตัวเครื่อง..."></textarea>
+        <span id="desc-err" class="error-msg"></span>
+      </div>
+    </form>
+    <div class="button-group">
+      <button class="btn-submit" type="button" onclick="validateForm();">บันทึกข้อมูลสินค้า</button>
+      <button class="btn-reset" type="button" onclick="clearForm();">ล้างข้อมูล</button>
+    </div>
+  </div>
+</body>
+
+</html>
