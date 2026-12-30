@@ -6,3 +6,50 @@
 * {
   box-sizing: border-box;
 }
+
+body {
+  font-family: "IBMPlexSansThai", sans-serif;
+  background-color: #f5f6f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  text-align: center;
+}
+
+h1 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+#numDisplay {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.num {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+button {
+  font-family: "IBMPlexSansThai", sans-serif;
+  background-color: lightgray;
+  color: black;
+  border: none;
+  width: 125px;
+  height: 50px;
+  font-size: 20px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: gray;
+  opacity: 0.75;
+}
