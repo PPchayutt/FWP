@@ -1,0 +1,40 @@
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.box {
+    border: 2px solid #5e0303;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+/* PX: fixed size */
+.px-text {
+    font-size: 24px;
+}
+
+/* EM: relative to parent */
+.em-parent {
+    font-size: 20px;
+}
+
+.em-text {
+    font-size: 1.5em;
+}
+
+/* REM: relative to html */
+.rem-text {
+    font-size: 1.5rem;
+}
